@@ -16,3 +16,4 @@ Welcome to the SL-XOBJ wiki!
 * [Events](Events)
 * [DB3](DB3)
 * [MultiTimer](MultiTimer)
+* [mathToFloat](mathToFloat)
