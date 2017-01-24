@@ -17,3 +17,4 @@ Welcome to the SL-XOBJ wiki!
 * [DB3](DB3)
 * [MultiTimer](MultiTimer)
 * [mathToFloat](mathToFloat)
+* [Built in Debugging](Debugging)
