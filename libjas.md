@@ -9,3 +9,7 @@ libJas is a library of LSL functions. This page lists some of the most common on
 | reverseList(list input, integer stride) | Reverses a strided list |
 | outputAs(string name, string message) | Attempts to set object name to name, then llSay(0, message), then change name back to what it was before |
 | multiTimer(list data) | Handle multiple timers from a single script. See [MultiTimer](MultiTimer) on how to set it up |
+| mathToFloat(string al, integer part, string varObj) | Takes a string and parses it as a math algorithm. See [mathToFloat](mathToFloat) for more info. |
+| jsonUnset(string json, list ident) | Safely removes a value from a JSON string without the risk of the entire string getting corrupted if ident doesn't exist |
+| jsonTypeName(string value) | Takes in a JSON value and returns a human readable type name for it |
+| isDay() | Returns TRUE if sim sun is over the horizon |
