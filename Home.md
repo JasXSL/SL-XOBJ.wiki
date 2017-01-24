@@ -15,3 +15,4 @@ Welcome to the SL-XOBJ wiki!
 ## Features
 * [Events](Events)
 * [DB3](DB3)
+* [MultiTimer](MultiTimer)
