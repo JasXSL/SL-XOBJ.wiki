@@ -1,0 +1,1 @@
+Firestorm has a built in preprocessor with a bunch of handy features. See a detailed explanation and how to set it up here: [http://wiki.secondlife.com/wiki/User:Toy_Wylie/Phoenix/Preprocessor](http://wiki.secondlife.com/wiki/User:Toy_Wylie/Phoenix/Preprocessor)
