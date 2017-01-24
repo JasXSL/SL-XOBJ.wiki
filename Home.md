@@ -1,2 +1,6 @@
 Welcome to the SL-XOBJ wiki!
-I am setting this up because we need proper documentation /Toonie
+
+## Reference
+
+* [libJasPre](libJasPre) : Preprocessor macros & functions
+* [libJas](libjas) : LSL function library
