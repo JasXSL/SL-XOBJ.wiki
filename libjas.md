@@ -1,1 +1,1 @@
-libJas is a library of LSL functions.
+libJas is a library of LSL functions. This page lists some of the most common ones
