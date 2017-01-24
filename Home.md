@@ -4,3 +4,14 @@ Welcome to the SL-XOBJ wiki!
 
 * [libJasPre](libJasPre) : Preprocessor macros & functions
 * [libJas](libjas) : LSL function library
+
+## Getting Started
+
+* [Installing XOBJ](Installing XOBJ)
+* [Setting Up a New Project](Setting Up a New Project)
+* [Installing a Module](Installing a Module)
+* [Creating a Module](Creating a Module)
+
+## Features
+* [Events](Events)
+* [DB3](DB3)
