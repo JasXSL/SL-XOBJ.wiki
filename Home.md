@@ -12,6 +12,7 @@ Welcome to the SL-XOBJ wiki!
 * [Setting Up a New Project](Setting Up a New Project)
 * [Installing a Module](Installing a Module)
 * [Creating a Module](Creating a Module)
+* [Securing your project](Securing XOBJ)
 
 ## Features
 * [Events](Events)
