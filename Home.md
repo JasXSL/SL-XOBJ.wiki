@@ -2,6 +2,7 @@ Welcome to the SL-XOBJ wiki!
 
 ## Reference
 
+* [Pitfalls](Pitfalls) : Dos and Don'ts
 * [libJasPre](libJasPre) : Preprocessor macros & functions
 * [libJas](libjas) : LSL function library
 
