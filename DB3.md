@@ -7,6 +7,8 @@ Keep in mind that DB3 and JSON parsing is a lot slower than storing variables di
 <pre>
 // Simple get:    
 string species = db3$get("got Bridge", ["species"]);
+// Simple set:
+db3$set(["species"], llList2Json(JSON_ARRAY, (["cat", "dog", "doge"])));
 </pre>
  
 ## Install   
