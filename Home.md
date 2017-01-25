@@ -14,7 +14,7 @@ Welcome to the SL-XOBJ wiki!
 * [Creating a Module](Creating a Module)
 * [Securing your project](Securing XOBJ)
 
-## Features
+## Features in depth
 * [Events](Events)
 * [DB3](DB3)
 * [MultiTimer](MultiTimer)
