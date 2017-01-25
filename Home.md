@@ -3,6 +3,7 @@ Welcome to the SL-XOBJ wiki!
 ## Reference
 
 * [Pitfalls](Pitfalls) : Dos and Don'ts
+* [Core Macros](Core Macros) : XOBJ runtime Macros & Functions
 * [libJasPre](libJasPre) : Preprocessor macros & functions
 * [libJas](libjas) : LSL function library
 * [Glossary](Glossary)
