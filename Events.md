@@ -17,3 +17,4 @@ onEvt(string script, integer evt, list args){}
 3. Within state_entry of your "my Module" SL script, add ``raiseEvent(myModuleEvt$helloWorld, "Hello world!")``
 4. Note how the arg sent in raiseEvent is a random variable. If you want to send a list, convert it to a JSON array: ``raiseEvent(myModuleEvt$helloWorld, llList2Json(JSON_ARRAY, ["Argument A", "Argument B"]))``
 
+**Note: Event definitions have to be a 0 or positive integer, since there are built in standard events using a negative number**
