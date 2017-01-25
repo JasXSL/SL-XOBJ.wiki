@@ -29,7 +29,7 @@ First off you need to create a DB prim:
 </pre>
 3. This will create tables for the #ROOT script and "got Bridge" script. You can also add custom names that can be written to with DB3$setOther(str script, list index, var data)
 4. Before you can call any DB3$get/set commands on other scripts you need to wait for the code to be initialized. In the link message section of #ROOT you can put something like:
-
+<pre>
     if(method$isCallback){
 	if(SENDER_SCRIPT == "#ROOT" && METHOD == stdMethod$setShared){
 	    // Tables have been created here. Other scripts can now access these tables.
@@ -38,5 +38,5 @@ First off you need to create a DB prim:
 	}
         return;
     }
-
+</pre>
 This will reset all modules in the linkset once the tables have been created, allowing you to use DB3 immediately within state_entry of these scripts.
