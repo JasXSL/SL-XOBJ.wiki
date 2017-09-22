@@ -2,16 +2,16 @@ Welcome to the SL-XOBJ wiki!
 
 ## Getting Started
 
-* [Installing XOBJ](Installing XOBJ)
-* [Setting Up a New Project](Setting Up a New Project)
-* [Installing a Module](Installing a Module)
-* [Creating a Module](Creating a Module)
-* [Securing your project](Securing XOBJ)
+* [Installing XOBJ](Installing%20XOBJ)
+* [Setting Up a New Project](Setting%20Up%20a%20New%20Project)
+* [Installing a Module](Installing%20a%20Module)
+* [Creating a Module](Creating%20a%20Module)
+* [Securing your project](Securing%20XOBJ)
 
 ## Reference
 
 * [Pitfalls](Pitfalls) : Dos and Don'ts
-* [Core Macros](Core Macros) : XOBJ runtime Macros & Functions
+* [Core Macros](Core%20Macros) : XOBJ runtime Macros & Functions
 * [libJasPre](libJasPre) : Preprocessor macros & functions
 * [libJas](libjas) : LSL function library
 * [Glossary](Glossary)
