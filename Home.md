@@ -23,4 +23,4 @@ Welcome to the SL-XOBJ wiki!
 * [MultiTimer](MultiTimer)
 * [mathToFloat](mathToFloat)
 * [Built in Debugging](Debugging)
-* [Using the Command Line](Command Line)
+* [Using the Command Line](Command+Line)
