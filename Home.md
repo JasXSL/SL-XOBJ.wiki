@@ -16,9 +16,11 @@ Welcome to the SL-XOBJ wiki!
 * [libJas](libjas) : LSL function library
 * [Glossary](Glossary)
 
+
 ## Features in depth
 * [Events](Events)
 * [DB3](DB3)
 * [MultiTimer](MultiTimer)
 * [mathToFloat](mathToFloat)
 * [Built in Debugging](Debugging)
+* [Using the Command Line](Command Line)
