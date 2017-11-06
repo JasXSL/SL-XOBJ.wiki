@@ -8,9 +8,9 @@ These are macros, functions & config definitions that are used within XOBJ itsel
 | OVERRIDE_TOKEN | N/A | Overrides the default listener token generator. See [Securing XOBJ](Securing XOBJ) for more info |
 | SCRIPT_ALIASES | (list)aliases | Allows your script to be accesses through other names. In GoT this can be used for "ms MonsterScript" to accept interact calls meant for "got Localconf" |
 | DEBUG | DEBUG_ALL<br>DEBUG_USER<br>DEBUG_RARE<br>DEBUG_UNCOMMON<br>DEBUG_COMMON | Sets the debugging level in a script or project. See [Debugging](Debugging) for more info |
-| PC_SALT | (int)salt | Salt for player channel. See [Securing XOBJ](Securing XOBJ) |
-| TOKEN_SALT | (int)salt | Salt for com-tokens. See [Securing XOBJ](Securing XOBJ) |
-| DISREGARD_TOKEN | N/A | Don't use security tokens. See [Securing XOBJ](Securing XOBJ) |
+| PC_SALT | (int)salt | Salt for player channel. See [Securing XOBJ](Securing%20XOBJ) |
+| TOKEN_SALT | (int)salt | Salt for com-tokens. See [Securing XOBJ](Securing%20XOBJ) |
+| DISREGARD_TOKEN | N/A | Don't use security tokens. See [Securing XOBJ](Securing%20XOBJ) |
 | ALLOW_USER_DEBUG | 1 = Owner only<br>2 = ALL | Sets up a debug listener allowing the owner (or anyone if defined as 2) to run methods on the linkset using the chat command "debug (str)module, (int)method, (var)arg1, (var)arg2..." |
 | ALLOW_USER_DEBUG_KEY | (key)uuid | Use with ``#define ALLOW_USER_DEBUG 2`` to set a UUID that can use the debug command |
 | USE_DB2 | N/A | Use legacy DB2 instead of DB3, recommended only for legacy purposes. |
