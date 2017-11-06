@@ -5,7 +5,7 @@ These are macros, functions & config definitions that are used within XOBJ itsel
 |---|---|---|
 | SCRIPT_IS_ROOT | N/A | Should only be defined at the top of your #ROOT script |
 | USE_EVENTS | N/A | Enables the [event listener](Events) in the script. |
-| OVERRIDE_TOKEN | N/A | Overrides the default listener token generator. See [Securing XOBJ](Securing XOBJ) for more info |
+| OVERRIDE_TOKEN | N/A | Overrides the default listener token generator. See [Securing XOBJ](Securing%20XOBJ) for more info |
 | SCRIPT_ALIASES | (list)aliases | Allows your script to be accesses through other names. In GoT this can be used for "ms MonsterScript" to accept interact calls meant for "got Localconf" |
 | DEBUG | DEBUG_ALL<br>DEBUG_USER<br>DEBUG_RARE<br>DEBUG_UNCOMMON<br>DEBUG_COMMON | Sets the debugging level in a script or project. See [Debugging](Debugging) for more info |
 | PC_SALT | (int)salt | Salt for player channel. See [Securing XOBJ](Securing%20XOBJ) |
