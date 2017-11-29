@@ -14,7 +14,7 @@ LISTEN_LIMIT_FREETEXT injects code at the top of the listen event. idOwnerCheck 
 
 ### Shared communication with tokens
 
-XOBJ lets you use a simple token to check if a request is proper. It uses a simple function which generates a 16 character hash to be validated. To use the built in hashing, add these to your _core.lsl file:
+XOBJ lets you use a simple token to check if a request is proper. It uses a simple function which generates a 16 character hash to be validated. To use the built in hashing, add these to your _core.lsl file **before any includes**:
 <pre>
 // Replace <nr> with a random integer
 #define PC_SALT <nr>
@@ -27,4 +27,4 @@ XOBJ lets you use a simple token to check if a request is proper. It uses a simp
 
 If you don't want to use the tokens **(make sure you check the owner within #define LISTEN_LIMIT_FREETEXT before accepting a method call)** you can use #define DISREGARD_TOKEN
 
-If you want to write your own token algorithm, use #define OVERRIDE_TOKEN and then add your own ``string getToken()`` function to your _core.lsl file.
+If you want to write your own token algorithm, use #define OVERRIDE_TOKEN and then add your own `string getToken()` function to your _core.lsl file.
