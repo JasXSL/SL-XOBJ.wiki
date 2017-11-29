@@ -1,0 +1,17 @@
+Here are some good code practices to prevent stack heap collisions in LSL. You may notice that a lot of these goes against programming 101, but this is LSL and we'll have to make do with less than 64k.
+
+## Use macros for functions that don't require a subscope
+
+If your function doesn't require bracket {} such as for, if, or while. Use a macro instead. Functions always consume at least 512 bytes in LSL, which adds up pretty quickly. If your function doesn't need an extra scope, it would be wise to rewrite it as a macro. Here's a function that changes the object's name and says something:
+<pre>
+// As function (memory intensive)
+sayAs( string name, string text ){
+  llSetObjectName(name);
+  llSay(0, text);
+}
+
+// As macro (cheap)
+#define sayAs( name, text ) \
+  llSetObjectName(name);
+  llSay(0, text);
+</pre>
