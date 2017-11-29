@@ -19,9 +19,9 @@ You should have a "#ROOT" script and the "jas Dialog" module installed. See [Ins
 5. Open the file in a text editor of choice (I recommend notepad++).
 6. Save the blank script for now, we'll use it later.
 7. Open up your _core.lsl file and add `#include "myFirstProject/classes/mfp Main.lsl"`
-8. Also add `#include "xobj_core/classes/jas Dialog.lsl"`
-9. To make it more secure, add: `#define PC_SALT <int>` Obviously replace <int> with a random integer of your choosing.
-10. Then add  `#define TOKEN_SALT "myRandomSalt"` And replace myRandomSalt with a random passphrase for your project
+8. Also add `#include "xobj_core/classes/jas Dialog.lsl"`. **Don't forget to end the file with a newline**
+9. To make it more secure, add at the top of the script **above any includes**: `#define PC_SALT <int>` Obviously replace <int> with a random integer of your choosing.
+10. Then add  `#define TOKEN_SALT "myRandomSalt"` at the top (definitions always on top, remember?). And replace myRandomSalt with a random passphrase for your project. Then save.
 11. Open up your "mfp Main" script in SL.
 12. On the first row (above default) enter `#include "myFirstProject/_core.lsl"`
 
@@ -45,7 +45,7 @@ Now you're listening to events. In particular you are checking if the sender mod
 
 If it was, it reads the data of that event, [clicked_prim, clicker_key] and tells the dialog manager to create a new dialog for the user, using menu ID 0. If you need more menu IDs, you likely want to define constants for them, but since there are no submenus in this script we can disregard it in this example.
 
-Next we'll add the link message event. Paste this into the default{} state of your script:
+Next we'll add the link message event. Replace all content of the default{} state of your script with:
 
 <pre>
 	#include "xobj_core/_LM.lsl" 
@@ -72,9 +72,10 @@ That will set up the linkmessage handler. The code in if(method$isCallback) will
 
 Right now our module has no methods, but the dialog manager will send a callback, so we'll set up something to happen on receiving a dialog callback of "Yes"
 
-Add the following code before the return in if(method$isCallback):
+Replace `if(method$isCallback){ return;}` with the following, and compile:
 
 <pre>
+    if(method$isCallback){
 	if(method$byOwner){
 		if(SENDER_SCRIPT == "jas Dialog" && METHOD == DialogMethod$spawn){
 			// jas Dialog is an old module and passes an object instead of arrays. Always use arrays for your user defined methods.
@@ -87,6 +88,8 @@ Add the following code before the return in if(method$isCallback):
 			}
 		}
 	}
+        return;
+    }
 </pre>
 
 * First off, this checks if the method was raised by owner. You can also check `if(method$internal)` to limit a method to being run only from the linkset the script is in.
@@ -94,17 +97,17 @@ Add the following code before the return in if(method$isCallback):
 * In that case it fetches the ID of the menu you opened, and the message received.
 * If the message was yes and the menu was 0 (as we specified when we sent the call) we output the hello world message.
 
-Try compiling here and testing it!
-
-
-
 
 ## Let other modules communicate with your custom one
 
-Let's take a look at how you can let other modules access yours. Start off by opening your mfp Main.lsl file.
+Now we have a script that will handle a dialog response, but we need to generate the dialog in the first place.
+
+Let's take a look at how you can let other modules access yours. 
+
+0. Start off by opening your `mfp Main.lsl` file.
 1. On the first line add: `#define mfpMainMethod$helloWorld 1	// (key)sender - Sends a hello world message with sender's display name`
 2. You have defined your first method identifier (1)! And it accepts 1 argument (key)sender
-3. Always add a comment after your method definition explaining the arguments it accepts, and what the method does.
+3. Always add a comment after your method definition explaining the arguments it accepts, and what the method does. And as usual, **make sure the file ends with a newline**.
 4. Save the file and go back to your `mpf Main` SL script.
 5. After the `if(method$isCallback){}` if statement (right above `#define LM_BOTTOM`) add the following code:
 <pre>
@@ -113,6 +116,7 @@ Let's take a look at how you can let other modules access yours. Start off by op
 		CB_DATA = [method_arg(0)];
 	}
 </pre>
+
 * The if statement checks if the method to run was your defined `mfpMainMethod$helloWorld`
 * method_arg(0) gets the first method argument as a string, in this case it's supposed to be the key of the sender.
 * CB_DATA = [method_arg(0)]; lets you return the key of the sender in a callback.
