@@ -5,23 +5,23 @@ Let's create our first module! A module is basically just a script, but follows 
 2. A module can be used as an object package for pseudo object oriented coding.
 3. A module has methods that can be called on it.
 4. A module can raise events.
-5. A module can set up and maintain a DB3 table.
+5. A module can set up and maintain DB3 tables.
 
 In this example we'll create a dialog that will output "hello world" when you select the Yes option.
-You should have a "#ROOT" script and the "jas Dialog" module installed. See [Installing XOBJ](Installing XOBJ) & [Setting Up a New Project](Setting Up a New Project)
+You should have a "#ROOT" script and the "jas Dialog" module installed. See [Installing XOBJ](Installing%20XOBJ) & [Setting Up a New Project](Setting%20Up%20a%20New%20Project)
 
-1. Add a new script in your project linkset, name it "mfp Main". mfp stands for MyFirstProject. It should always be a short string to identify your project.
-2. Navigate locally to your "myFirstProject" or whatever you named your project folder.
-3. Create a new subfolder and name it "classes", so you'll have something like "c:\LSL\myFirstProject\classes"
-4. Inside that folder, create a new file and name it "mfp Main.lsl"
+1. Add a new script in your project linkset, name it "mfp Main". mfp stands for MyFirstProject, and for proper projects you should use your own prefix.
+2. Navigate to your "myFirstProject" or whatever you named your project folder.
+3. Create a new subfolder and name it "classes", so you'll have something like `C:\LSL\myFirstProject\classes`
+4. Inside that folder, create a new file and name it `mfp Main.lsl`
 5. Open the file in a text editor of choice (I recommend notepad++).
 6. Save the blank script for now, we'll use it later.
-7. Open up your _core.lsl file and add #include "myFirstProject/mfp Main.lsl"
-8. Also add #include "xobj_core/classes/jas Dialog.lsl"
+7. Open up your _core.lsl file and add `#include "myFirstProject/classes/mfp Main.lsl"`
+8. Also add `#include "xobj_core/classes/jas Dialog.lsl"`
 9. To make it more secure, add: `#define PC_SALT <int>` Obviously replace <int> with a random integer of your choosing.
-10. Then add <pre>#define TOKEN_SALT "myRandomSalt"</pre> And replace myRandomSalt with a random passphrase for your project
+10. Then add  `#define TOKEN_SALT "myRandomSalt"` And replace myRandomSalt with a random passphrase for your project
 11. Open up your "mfp Main" script in SL.
-12. On the first row (above default) enter #include "myFirstProject/_core.lsl"
+12. On the first row (above default) enter `#include "myFirstProject/_core.lsl"`
 
 
 Next we'll need to start listening to events:
@@ -32,19 +32,20 @@ Next we'll need to start listening to events:
 	onEvt(string module, integer evt, list data){
 		if(module == "#ROOT" && evt == evt$TOUCH_START){
 			integer prim = llList2Integer(data, 0);
-			key clicker = llList2Integer(data, 1);
-			if(clicker == llGetOwner()){
+			key clicker = llList2Key(data, 1);
+			if(clicker == llGetOwner())
 				Dialog$spawn(llGetOwner(), "Would you like to output hello world?", (["Yes", "No"]), 0, "");
-			}
 		}
 	}
 </pre>
-Now you're listening to events. In particular you are checking if the sender module was named "#ROOT" and the event was the standard event evt$TOUCH_START.
 
-If it was, it reads the data of that event, [clicked_prim, clicker_key] and tells the dialog manager to create a new dialog for the user, using menu ID 0. If you need more menu IDs, you likely want to cast them into constants, but since there are no submenus in this script we can disregard it.
+Now you're listening to events. In particular you are checking if the sender module was named "#ROOT" and the event was the standard event evt$TOUCH_START (defined in xobj_core/_ROOT.lsl)
+
+If it was, it reads the data of that event, [clicked_prim, clicker_key] and tells the dialog manager to create a new dialog for the user, using menu ID 0. If you need more menu IDs, you likely want to define constants for them, but since there are no submenus in this script we can disregard it in this example.
 
 Next we'll add the link message event. Paste this into the default{} state of your script:
 
+<pre>
 	#include "xobj_core/_LM.lsl" 
 	/* 
 	    Included in all these calls:
@@ -59,27 +60,34 @@ Next we'll add the link message event. Paste this into the default{} state of yo
 	if(method$isCallback){
 		return;
 	}
+	// Public here
 	
 	#define LM_BOTTOM  
 	#include "xobj_core/_LM.lsl"
+</pre>
 
-That will set up the linkmessage handler. The code in if(method$isCallback) is run upon receiving a callback. The code after that is run if accessed directly.
+That will set up the linkmessage handler. The code in if(method$isCallback) will be executed upon receiving a callback. The code after that is executed when receiving a method call.
+
 Right now our module has no methods, but the dialog manager will send a callback, so we'll set up something to happen on receiving a dialog callback of "Yes"
 
 Add the following code before the return in if(method$isCallback):
 
+<pre>
 	if(method$byOwner){
 		if(SENDER_SCRIPT == "jas Dialog" && METHOD == DialogMethod$spawn){
-			integer menu = (integer)jVal(PARAMS, ["menu"]);
-			string message = jVal(PARAMS, ["message"]);
+			// jas Dialog is an old module and passes an object instead of arrays. Always use arrays for your user defined methods.
+			string obj = llList2Json(JSON_OBJECT, PARAMS);
+			integer menu = (integer)j(obj, "menu");
+			string message = j(obj, "message");
 			key user = id;
 			if(message == "Yes" && menu == 0){
 				llSay(0, llGetDisplayName(user)+" said Hello World!");
 			}
 		}
 	}
+</pre>
 
-* First off, this checks if the method was raised by owner. You can also check if(method$internal) to limit a method to being run only from the linkset the script is in.
+* First off, this checks if the method was raised by owner. You can also check `if(method$internal)` to limit a method to being run only from the linkset the script is in.
 * It then checks if the callback was sent from the "jas Dialog" module, and if the method run on that script was DialogMethod$spawn
 * In that case it fetches the ID of the menu you opened, and the message received.
 * If the message was yes and the menu was 0 (as we specified when we sent the call) we output the hello world message.
@@ -92,17 +100,18 @@ Try compiling here and testing it!
 ## Let other modules communicate with your custom one
 
 Let's take a look at how you can let other modules access yours. Start off by opening your mfp Main.lsl file.
-1. On the first line add: <pre>#define MainMethod$helloWorld 1	// (key)sender - Sends a hello world message with sender's display name</pre>
+1. On the first line add: `#define mfpMainMethod$helloWorld 1	// (key)sender - Sends a hello world message with sender's display name`
 2. You have defined your first method identifier (1)! And it accepts 1 argument (key)sender
-3. Save the file and go back to your mpf Main SL script.
-4. After the if(method$isCallback) if statement (right above #define LM_BOTTOM) add the following code:
+3. Always add a comment after your method definition explaining the arguments it accepts, and what the method does.
+4. Save the file and go back to your `mpf Main` SL script.
+5. After the `if(method$isCallback){}` if statement (right above `#define LM_BOTTOM`) add the following code:
 
-	if(METHOD == MainMethod$helloWorld){
+	if(METHOD == mpfMainMethod$helloWorld){
 		llSay(0, llGetDisplayName(method_arg(0))+" said Hello World!");
 		CB_DATA = [method_arg(0)];
 	}
 
-* The if statement checks if the method to run was your defined MainMethod$helloWorld
+* The if statement checks if the method to run was your defined `mfpMainMethod$helloWorld`
 * method_arg(0) gets the first method argument as a string, in this case it's supposed to be the key of the sender.
 * CB_DATA = [method_arg(0)]; lets you return the key of the sender in a callback.
 
@@ -111,8 +120,8 @@ Let's create an in-world box to run your method.
 1. Create a box in world.
 2. Create a new script in your box and name it #ROOT.
 3. Copy+paste the root script you made earlier into the box #ROOT script.
-4. On the first row enter #include "myFirstProject/_core.lsl"
-5. Add to the top of the script: #include "myFirstProject/classes/mfp Main.lsl"
+4. On the first row enter `#include "myFirstProject/_core.lsl"`
+5. Add to the top of the script: `#include "myFirstProject/classes/mfp Main.lsl" `
 6. Add the following code into the new #ROOT script's default{}
 
 ```
@@ -128,7 +137,7 @@ Let's create an in-world box to run your method.
 	*/
 	    
 	if(method$isCallback){
-	    if(SENDER_SCRIPT == "mfp Main" && METHOD == MainMethod$helloWorld){
+	    if(SENDER_SCRIPT == "mfp Main" && METHOD == mfpMainMethod$helloWorld){
 		llSay(0, llGetDisplayName(method_arg(0))+"'s call was successful! Sender callback: "+CB);
 	    }
 	    return;
@@ -140,14 +149,14 @@ Let's create an in-world box to run your method.
 
 This receives a callback from st Main and outputs that it was a success.
 
-6. Replace the new #ROOT script's touch_start event with the following: <pre>
-
+6. Replace the new #ROOT script's touch_start event with the following: 
+<pre>
 	touch_start(integer total){
-		runOmniMethod("mfp Main", MainMethod$hellOWorld, [llDetectedKey(0)], "This is a callback message");
+		runOmniMethod("mfp Main", mfpMainMethod$helloWorld, [llDetectedKey(0)], "This is a callback message");
 	}
 </pre>
 7. Touch the box. If it's set up correctly it should output the hello world message, as well as the callback you specified in touch_start.
-runOmniMethod is similar to runLimitMethod except it sends the command to any listeners within the region, except the linkset that sent the command. It's recommended that you use it sparingly.
 
+runOmniMethod is similar to runLimitMethod except it sends the command to any listeners within the region, except the linkset that sent the command. It's recommended that you use it sparingly.
 
 Now check around in the files of the XOBJ project. Most of them have documentation of things that will make your life easier while scripting.
