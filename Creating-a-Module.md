@@ -95,7 +95,7 @@ Replace `if(method$isCallback){ return;}` with the following, and compile:
 * First off, this checks if the method was raised by owner. You can also check `if(method$internal)` to limit a method to being run only from the linkset the script is in.
 * It then checks if the callback was sent from the "jas Dialog" module, and if the method run on that script was DialogMethod$spawn
 * In that case it fetches the ID of the menu you opened, and the message received.
-* If the message was yes and the menu was 0 (as we specified when we sent the call) we output the hello world message.
+* If the message was Yes and the menu was 0 (as we specified when we sent the call) we output the hello world message.
 
 
 ## Let other modules communicate with your custom one
@@ -126,7 +126,7 @@ Let's create an in-world box to run your method.
 1. Create a box in world.
 2. Create a new script in your box and name it #ROOT.
 3. Copy+paste the root script you made earlier into the box #ROOT script.
-4. Add the code so your `#include "xobj_core/_LM.lsl"` block looks like so:
+4. Replace the `#include "xobj_core/_LM.lsl"` block with the following, and compile:
 ```
 	#include "xobj_core/_LM.lsl" 
 	/* 
@@ -150,7 +150,7 @@ Let's create an in-world box to run your method.
 	#include "xobj_core/_LM.lsl"
 ```
 
-This receives a callback from st Main and outputs that it was a success.
+This receives a callback from mfp Main and outputs that it was a success.
 
 6. Replace the new #ROOT script's touch_start event with the following: 
 <pre>
@@ -160,6 +160,25 @@ This receives a callback from st Main and outputs that it was a success.
 </pre>
 7. Touch the box. If it's set up correctly it should output the hello world message, as well as the callback you specified in touch_start.
 
-runOmniMethod is similar to runLimitMethod except it sends the command to any listeners within the region, except the linkset that sent the command. It's recommended that you use it sparingly.
+runOmniMethod sends the command to any listeners within the region, except the linkset that sent the command. It's recommended that you use it sparingly, and instead use runMethod() with the key of the target.
 
-Now check around in the files of the XOBJ project. Most of them have documentation of things that will make your life easier while scripting.
+## Method Macros
+Now we can run the method with runMethod(id, "mfp Main", mfpMainMethod$helloWorld, [llDetectedKey(0)], "This is a callback message"), but nobody's gonna want to remember all that. That's why we define method macros.
+
+1. Go back to edit `C:\MyFirstProject\classes\mfp Main.lsl`
+2. After the first definition, add a newline and enter: `#define mfpMain$helloWorld( clicker, callback ) runOmniMethod("mfp Main", mfpMainMethod$helloWorld, [clicker], callback)`
+
+This defines a macro which can be run by mfpMain$helloWorld( key clicker, string callback )
+
+Let's test it!
+
+1. Edit the #ROOT script inside the second box we created.
+2. Replace the touch start event with:
+<pre>
+    touch_start(integer total){
+        mfpMain$helloWorld(llDetectedKey(0), "This is a callback message");
+    }
+</pre>
+3. Compile and click the box again. The result should be the same, but now with a much easier macro to remember.
+
+For more info about how to properly format a header file, see [Header File](Header-File)
