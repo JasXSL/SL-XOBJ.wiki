@@ -107,12 +107,12 @@ Let's take a look at how you can let other modules access yours. Start off by op
 3. Always add a comment after your method definition explaining the arguments it accepts, and what the method does.
 4. Save the file and go back to your `mpf Main` SL script.
 5. After the `if(method$isCallback){}` if statement (right above `#define LM_BOTTOM`) add the following code:
-
+<pre>
 	if(METHOD == mpfMainMethod$helloWorld){
 		llSay(0, llGetDisplayName(method_arg(0))+" said Hello World!");
 		CB_DATA = [method_arg(0)];
 	}
-
+</pre>
 * The if statement checks if the method to run was your defined `mfpMainMethod$helloWorld`
 * method_arg(0) gets the first method argument as a string, in this case it's supposed to be the key of the sender.
 * CB_DATA = [method_arg(0)]; lets you return the key of the sender in a callback.
@@ -122,10 +122,7 @@ Let's create an in-world box to run your method.
 1. Create a box in world.
 2. Create a new script in your box and name it #ROOT.
 3. Copy+paste the root script you made earlier into the box #ROOT script.
-4. On the first row enter `#include "myFirstProject/_core.lsl"`
-5. Add to the top of the script: `#include "myFirstProject/classes/mfp Main.lsl" `
-6. Add the following code into the new #ROOT script's default{}
-
+4. Add the code so your `#include "xobj_core/_LM.lsl"` block looks like so:
 ```
 	#include "xobj_core/_LM.lsl" 
 	/* 
