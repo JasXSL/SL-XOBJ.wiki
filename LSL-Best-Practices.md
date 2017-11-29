@@ -10,8 +10,8 @@ sayAs( string name, string text ){
   llSay(0, text);
 }
 
-// As macro (cheap)
+// As macro (cheap, note the \ allowing you to use multiple lines in macros)
 #define sayAs( name, text ) \
-  llSetObjectName(name);
+  llSetObjectName(name); \
   llSay(0, text);
 </pre>
