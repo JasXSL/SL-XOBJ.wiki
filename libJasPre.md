@@ -1,4 +1,4 @@
-**libJasPre** is a library of (mostly) [preprocessor macros](Preprocessor Macros).
+**libJasPre** is a library of (mostly) [preprocessor macros](Preprocessor-Macros).
 
 Please be aware that **vectors and lists entered as macro arguments will need to be wrapped with ()** due to an issue in the preprocessor itself. Such as:
 
