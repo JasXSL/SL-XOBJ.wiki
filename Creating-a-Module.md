@@ -29,10 +29,10 @@ Next we'll need to start listening to events:
 1. At the very top of the script (above the _core.lsl include) add #define USE_EVENTS
 2. Between the #includes and default, add:
 <pre>
-	onEvt(string module, integer evt, string data){
+	onEvt(string module, integer evt, list data){
 		if(module == "#ROOT" && evt == evt$TOUCH_START){
-			integer prim = (integer)jVal(data, [0]);
-			key clicker = (key)jVal(data, [1]);
+			integer prim = llList2Integer(data, 0);
+			key clicker = llList2Integer(data, 1);
 			if(clicker == llGetOwner()){
 				Dialog$spawn(llGetOwner(), "Would you like to output hello world?", (["Yes", "No"]), 0, "");
 			}
