@@ -77,18 +77,17 @@ Replace `if(method$isCallback){ return;}` with the following, and compile:
 
 <pre>
     if(method$isCallback){
-	if(method$byOwner){
-		if(SENDER_SCRIPT == "jas Dialog" && METHOD == DialogMethod$spawn){
-			// jas Dialog is an old module and passes an object instead of arrays. Always use arrays for your user defined methods.
-			string obj = llList2Json(JSON_OBJECT, PARAMS);
-			integer menu = (integer)j(obj, "menu");
-			string message = j(obj, "message");
-			key user = id;
-			if(message == "Yes" && menu == 0){
-				llSay(0, llGetDisplayName(user)+" said Hello World!");
-			}
-		}
-	}
+        if(method$byOwner){
+            if(SENDER_SCRIPT == "jas Dialog" && METHOD == DialogMethod$spawn){
+                // jas Dialog is an old module and passes an object instead of arrays. Always use arrays for your user defined methods.
+                string message = method_arg(0);
+                integer menu = (int)method_arg(1);
+                key user = method_arg(2);
+                if(message == "Yes" && menu == 0){
+                    llSay(0, llGetDisplayName(user)+" said Hello World!");
+                }
+            }
+        }
         return;
     }
 </pre>
