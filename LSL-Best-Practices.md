@@ -17,7 +17,7 @@ sayAs( string name, string text ){
 </pre>
 
 
-## Don't use functions only once
+## Don't make functions if they're only used once
 As I explained before, functions use a lot of extra memory. If you define a function and only use it once, it's much better to write it inline.
 
 ## Use a #ROOT script to gate nearly all events.
