@@ -21,6 +21,12 @@ The header file is located within YourProjectDirectory/classes. An XOBJ header f
 ## ALL Definitions
 * All definitions should begin with a contraction of the script name, followed by a dollar and a label. The label begins with a lowercase letter. Ex: `jasDialogMethod$spawn`, `gotBridgeEvt$playerData`
 * If it doesn't make sense to put a prefix on your definition, consider putting it in the _core.lsl file or a library file.
+* If you have constants directly related to an item, add them with one level of indentation. Ex:
+<pre>
+	#define fx$HITFX 6			// [(vec)color, (int)flags]
+		#define fxhfFlag$NOANIM 1		// Don't use standard takehit anim
+		#define fxhfFlag$NOSOUND 2		// Don't use a default sound
+</pre>
 
 ## Method Definitions
 * Same as ALL definitions, script suffixed with Method. Ex: `jasDialogMethod$spawn`
@@ -30,6 +36,7 @@ The header file is located within YourProjectDirectory/classes. An XOBJ header f
 #define mfpMainMethod$helloWorld 1	// (key)sender - Sends a hello world message with sender's display name
 					// This is some more info
 </pre>
+
 
 ## Event Definitions
 * Same as ALL definitions, script suffixed with Evt. Ex: `gotBridgeEvt$playerData`
