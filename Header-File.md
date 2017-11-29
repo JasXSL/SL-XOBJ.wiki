@@ -28,7 +28,7 @@ The header file is located within YourProjectDirectory/classes. An XOBJ header f
 * If you need multiple lines to explain it, hit enter and tab to the start of the comment. Ex:
 <pre>
 #define mfpMainMethod$helloWorld 1	// (key)sender - Sends a hello world message with sender's display name
-									// This is some more info
+					// This is some more info
 </pre>
 
 ## Event Definitions
