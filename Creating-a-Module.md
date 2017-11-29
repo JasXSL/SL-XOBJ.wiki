@@ -1,5 +1,6 @@
 ## Run methods on another module 
 
+For this tutorial, you will need to have [installed the jas Dialog module](Installing-a-Module).
 Let's create our first module! A module is basically just a script, but follows a few rules:
 
 1. A module needs a header file that can be included by other scripts to access your module's methods.
@@ -108,10 +109,10 @@ Let's take a look at how you can let other modules access yours.
 1. On the first line add: `#define mfpMainMethod$helloWorld 1	// (key)sender - Sends a hello world message with sender's display name`
 2. You have defined your first method identifier (1)! And it accepts 1 argument (key)sender
 3. Always add a comment after your method definition explaining the arguments it accepts, and what the method does. And as usual, **make sure the file ends with a newline**.
-4. Save the file and go back to your `mpf Main` SL script.
+4. Save the file and go back to your `mfp Main` SL script.
 5. After the `if(method$isCallback){}` if statement (right above `#define LM_BOTTOM`) add the following code:
 <pre>
-	if(METHOD == mpfMainMethod$helloWorld){
+	if(METHOD == mfpMainMethod$helloWorld){
 		llSay(0, llGetDisplayName(method_arg(0))+" said Hello World!");
 		CB_DATA = [method_arg(0)];
 	}
