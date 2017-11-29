@@ -71,7 +71,7 @@ Next we'll add the link message event. Replace all content of the default{} stat
 
 That will set up the linkmessage handler. The code in if(method$isCallback) will be executed upon receiving a callback. The code after that is executed when receiving a method call.
 
-Right now our module has no methods, but the dialog manager will send a callback, so we'll set up something to happen on receiving a dialog callback of "Yes"
+The dialog manager will send a callback, so we'll set up something to happen on receiving a dialog callback of "Yes"
 
 Replace `if(method$isCallback){ return;}` with the following, and compile:
 
@@ -98,11 +98,9 @@ Replace `if(method$isCallback){ return;}` with the following, and compile:
 * If the message was Yes and the menu was 0 (as we specified when we sent the call) we output the hello world message.
 
 
-## Let other modules communicate with your custom one
+## Let other objects communicate with your dialog object
 
-Now we have a script that will handle a dialog response, but we need to generate the dialog in the first place.
-
-Let's take a look at how you can let other modules access yours. 
+Now we have an object that will handle a dialog response. Let's make a second object to interact with it using the built in listener.
 
 0. Start off by opening your `mfp Main.lsl` file.
 1. On the first line add: `#define mfpMainMethod$helloWorld 1	// (key)sender - Sends a hello world message with sender's display name`
