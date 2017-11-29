@@ -23,3 +23,5 @@ debug(10.3)
 </pre>
 
 A debug you can always use regardless of you have defined DEBUG is ``qd(message)``
+
+All debug messages will output a timestamp with millisecond precision, the name of the script, the line of the debug call, and your message. Ex: `qd("My Custom Debug Message");` -> `17:30:03.527 New Script @ 6: My Custom Debug Message`
