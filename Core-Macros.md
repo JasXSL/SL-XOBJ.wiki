@@ -73,6 +73,6 @@ Communication in XOBJ is done through linkmessages (even when received from an e
 | DB2_UPDATE | -6 | X | Legacy |
 | DB2_DELETE | -7 | X | Legacy |
 | DB2_REFRESHME | -8 | X | Legacy |
-| DB3_ADD | -5 | | Replaces DB2_ADD. Adds a table to DB3 and sends stdMethod$setShared on success to the script that requested it |
+| DB3_ADD | -5 | | Replaces DB2_ADD. Adds a table to DB3 and sends stdMethod$setShared *as a callback* on success to the script that requested it |
 
 
