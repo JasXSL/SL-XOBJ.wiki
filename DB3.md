@@ -15,16 +15,17 @@ db3$set(["species"], llList2Json(JSON_ARRAY, (["cat", "dog", "doge"])));
 First off you need to create a DB prim:
 
 1. Create a new cube and name it DB0
-2. Set the cube's path-cut to 0.1
+2. Set the cube's path-cut begin to 0.1
 3. Set the cube's hollow to any value above 0
-4. Make your object fully transparent and link it to your linkset (ex: your HUD)
-5. Please note that textures on this prim will not be visible, so keep it hidden<br />(Protip: Setting the cube's physics shape to convex-hull will help you save prims if the linkset is rezzed)<br />Note: If you get an error about DB being full, you can create additional database prims, just name them DB1, DB2 etc
+4. Note that this works on any prim, but more faces = more tables per prim. A box shaped this way is the only prim in SL with 9 faces.
+5. Make your object fully transparent and link it to your linkset (ex: your HUD)
+6. Please note that textures on this prim will not be visible, so keep it hidden<br />(Protip: Setting the cube's physics shape to convex-hull will help you save prims if the linkset is rezzed)<br />Note: If you get an error about DB being full, you can create additional database prims, just name them DB1, DB2 etc
 
 1. At the first line of your #ROOT script add #define SCRIPT_IS_ROOT
 2. In state_entry of the #ROOT script put something like
 3. <pre>
     list tables = [
-	"#ROOT"
+	"#ROOT",
 	"got Bridge"
     ];
     db3$addTables(tables); 
