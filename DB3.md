@@ -1,4 +1,4 @@
-DB3 introduces a concept of shared vars. Shared vars are essentially prim media params stored on a database prim. Each face of this prim will then be known as a "table". In order to prevent data-overwriting, **a table should only be written to from a single module.** Each DB prim can serve up to 9 tables at a time (using a 9-sided box), each table can store 2111 bytes of data.
+DB3 introduces a concept of shared vars. Shared vars are essentially prim media params stored on a database prim. Each face of this prim will then be known as a "table". In order to prevent data-overwriting, **a table should only be written to from a single module.** Each DB prim can serve up to 9 tables at a time (using a 9-sided box), each table can store 2111 bytes of data minus (script_name_length+1).
 
 DB3 can be used used to offload large chunks of data out of memory, and only grab it when needed. A script that gets JSON data from a webserver might choose to put a large JSON object into the prim DB which can then be read synchronously by any script in the linkset.
 
