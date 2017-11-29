@@ -23,15 +23,16 @@ First off you need to create a DB prim:
 
 1. At the first line of your #ROOT script add #define SCRIPT_IS_ROOT
 2. In state_entry of the #ROOT script put something like
-3. <pre>
+<pre>
     list tables = [
 	"#ROOT",
 	"got Bridge"
     ];
     db3$addTables(tables); 
 </pre>
-3. This will create tables for the #ROOT script and "got Bridge" script. You can also add custom names that can be written to with DB3$setOther(str script, list index, var data)
+3. This will create tables for the #ROOT script and "got Bridge" script. You can also add custom names that can be written to with `DB3$setOther(str script, list index, var data)`
 4. Before you can call any DB3$get/set commands on other scripts you need to wait for the code to be initialized. In the link message section of #ROOT you can put something like:
+
 <pre>
     if(method$isCallback){
 	if(SENDER_SCRIPT == "#ROOT" && METHOD == stdMethod$setShared){
