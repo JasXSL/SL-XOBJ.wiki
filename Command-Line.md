@@ -1,4 +1,4 @@
-XOBJ comes with a built in chat command line on channel 0 (public chat).
+XOBJ comes with a built in chat command line on channel 0 (public chat). To use this feature, you must set up a [#ROOT listener](XOBJ%20Listener).
 
 Syntax: `debug <script>, <method>, <arg1>, <arg2...>`
 
