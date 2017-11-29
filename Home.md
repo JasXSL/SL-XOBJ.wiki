@@ -24,3 +24,5 @@ Welcome to the SL-XOBJ wiki!
 * [mathToFloat](mathToFloat)
 * [Built in Debugging](Debugging)
 * [Using the Command Line](Command+Line)
+* [XOBJ Standard Code Formatting](XOBJ-Code-Formatting)
+* [LSL Best Practices](LSL-Best-Practices)
