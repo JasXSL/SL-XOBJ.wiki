@@ -1,4 +1,5 @@
-##Run methods on another module 
+## Run methods on another module 
+
 Let's create our first module! A module is basically just a script, but follows a few rules:
 
 1. A module needs a header file that can be included by other scripts to access your module's methods.
@@ -8,6 +9,7 @@ Let's create our first module! A module is basically just a script, but follows 
 5. A module can set up and maintain DB3 tables.
 
 In this example we'll create a dialog that will output "hello world" when you select the Yes option.
+
 You should have a "#ROOT" script and the "jas Dialog" module installed. See [Installing XOBJ](Installing%20XOBJ) & [Setting Up a New Project](Setting%20Up%20a%20New%20Project)
 
 1. Add a new script in your project linkset, name it "mfp Main". mfp stands for MyFirstProject, and for proper projects you should use your own prefix.
