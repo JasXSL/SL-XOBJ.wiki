@@ -21,6 +21,8 @@ First off you need to create a DB prim:
 5. Make your object fully transparent and link it to your linkset (ex: your HUD)
 6. Please note that textures on this prim will not be visible, so keep it hidden<br />(Protip: Setting the cube's physics shape to convex-hull will help you save prims if the linkset is rezzed)<br />Note: If you get an error about DB being full, you can create additional database prims, just name them DB1, DB2 etc
 
+Add the code: 
+
 1. At the first line of your #ROOT script add #define SCRIPT_IS_ROOT
 2. In state_entry of the #ROOT script put something like
 <pre>
