@@ -18,7 +18,7 @@ You should have a "#ROOT" script and the "jas Dialog" module installed. See [Ins
 6. Save the blank script for now, we'll use it later.
 7. Open up your _core.lsl file and add #include "myFirstProject/mfp Main.lsl"
 8. Also add #include "xobj_core/classes/jas Dialog.lsl"
-9. To make it more secure, add: <pre>#define PC_SALT <int></pre>Obviously replace <int> with a random integer of your choosing.
+9. To make it more secure, add: `#define PC_SALT <int>` Obviously replace <int> with a random integer of your choosing.
 10. Then add <pre>#define TOKEN_SALT "myRandomSalt"</pre> And replace myRandomSalt with a random passphrase for your project
 11. Open up your "mfp Main" script in SL.
 12. On the first row (above default) enter #include "myFirstProject/_core.lsl"
