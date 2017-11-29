@@ -3,3 +3,13 @@
 3. In the first line of _core.lsl enter `#include "xobj_core/_ROOT.lsl"`
 4. Save your file.
 5. Create a new script in SL and name it `#ROOT`. #ROOT will serve as the standard input. On the first line, enter `#include "MyFirstProject/_core.lsl"` and save. For root implementation examples, see the #ROOT implementations readme.
+
+# _core.lsl
+
+_core.lsl is an autoloader and global config for your project. The file should have content structured as such (starting from the top of the script):
+
+1. Config definitions, such as `#define PC_SALT 1337`. 
+2. `#include "xobj_core/_ROOT.lsl"` which includes the XOBJ framework. 
+3. Additional includes for header files (located in /classes of a project or XOBJ official modules).
+4. Any project-wide functions, constants, macros etc that you want to use.
+
