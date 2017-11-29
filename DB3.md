@@ -39,7 +39,7 @@ Add the code:
     if(method$isCallback){
 	if(SENDER_SCRIPT == "#ROOT" && METHOD == stdMethod$setShared){
 	    // Tables have been created here. Other scripts can now access these tables.
-	    //qd("Tables created: "+PARAMS);
+	    //qd("Tables created: "+mkarr(PARAMS));
 	    resetAllOthers();
 	}
         return;
