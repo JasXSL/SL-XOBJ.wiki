@@ -24,6 +24,12 @@ The header file is located within YourProjectDirectory/classes. An XOBJ header f
 
 ## Method Definitions
 * Same as ALL definitions, script suffixed with Method. Ex: `jasDialogMethod$spawn`
+* Add a comment after the definition with accepted arguments and explanation. Ex: `// (key)sender - Sends a hello world message with sender's display name`
+* If you need multiple lines to explain it, hit enter and tab to the start of the comment. Ex:
+<pre>
+#define mfpMainMethod$helloWorld 1	// (key)sender - Sends a hello world message with sender's display name
+									// This is some more info
+</pre>
 
 ## Event Definitions
 * Same as ALL definitions, script suffixed with Evt. Ex: `gotBridgeEvt$playerData`
@@ -36,5 +42,7 @@ The header file is located within YourProjectDirectory/classes. An XOBJ header f
 
 
 ## Config Definitions
+* Same as ALL definitions, script suffixed with Conf. Ex: `#define mfpMainConf$allowOnlyOwner`
+* 
 
 ## Other functions and constants
