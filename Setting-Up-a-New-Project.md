@@ -2,7 +2,7 @@
 2. Create a file in that folder and name it `_core.lsl`
 3. In the first line of _core.lsl enter `#include "xobj_core/_ROOT.lsl"`
 4. Save your file.
-5. Create a new script in SL and name it `#ROOT`. #ROOT will serve as the standard input. You can find a template #ROOT file to copy and paste into your script [here](https://github.com/JasXSL/SL-XOBJ/blob/master/template/classes/packages/%23ROOT.lsl). Don't forget to add `#include "MyFirstProject/_core.lsl"` at the top of the script. For more information about the purpose of #ROOT, see [#ROOT](#ROOT)
+5. Create a new script in SL and name it `#ROOT`. #ROOT is the XOBJ standard input manager. You can find a template #ROOT file to copy and paste into your script [here](https://github.com/JasXSL/SL-XOBJ/blob/master/template/classes/packages/%23ROOT.lsl). Don't forget to add `#include "MyFirstProject/_core.lsl"` at the top of the script. For more information about the purpose of #ROOT, see [#ROOT](#ROOT)
 
 # _core.lsl
 
