@@ -1,6 +1,8 @@
 These are macros, functions & config definitions that are used within XOBJ itself. They are different to [libjas](libjas) and [libJasPre](libJasPre) in that they're directly related to XOBJ, whereas the libraries are more generic features.
 
 ## Configuration
+Define at the top of your _core.lsl file 
+
 | Definition | Arg | Description |
 |---|---|---|
 | SCRIPT_IS_ROOT | N/A | Should only be defined at the top of your #ROOT script |
