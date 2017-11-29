@@ -50,6 +50,15 @@ The header file is located within YourProjectDirectory/classes. An XOBJ header f
 
 ## Config Definitions
 * Same as ALL definitions, script suffixed with Conf. Ex: `#define mfpMainConf$allowOnlyOwner`
-* 
+* If your config constant is defined with no value, or doesn't need to be defined for your module to work. Just comment it out. Ex: `// #define mfpMainConf$allowOnlyOwner // Allows only owner`
+* If your config constant needs a default value, use #ifndef. Ex:
+<pre>
+    #ifndef mfpMainConf$allowOnlyOwner
+        #define mfpMainConf$allowOnlyOwner 0    // Allow only owner
+    #endif
+</pre>
 
 ## Other functions and constants
+* Use the standard prefix, ex `mfpMainConf$`. Anything else is up to you.
+
+
