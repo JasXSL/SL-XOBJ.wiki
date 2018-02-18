@@ -54,9 +54,6 @@ To use constants you must first add a preprocessor definition at the top of your
 #define PMATH_CONSTS CO     // Const definition must be on top
 #include "xobj_core/_ROOT.lsl"
 list CO = [];
-#define PMATH_CONSTS CO     // Const definition must be on top
-#include "xobj_core/_ROOT.lsl"
-list CO = [];
 default{
     state_entry(){
         CO = [
