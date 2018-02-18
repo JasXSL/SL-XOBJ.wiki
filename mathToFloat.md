@@ -1,3 +1,5 @@
+**Deprecated due to faults in the algorithm. Use [pandaMath](pandaMath)**
+
 mathToFloat is a function that turns a string of math into a float. It is slow and memory-heavy so only use it if you absolutely have to. The math follows the standard mathematical order, IE. multiplication before addition. The function will not syntax check, so make sure you have it right.
 
     mathToFloat(string al, integer part, string varObj)
