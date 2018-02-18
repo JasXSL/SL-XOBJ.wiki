@@ -25,6 +25,8 @@ pandaMath("-2*(1+1)") returns -4
 
 ### Built in functions
 
+These functions can be used. You can save time and resources by not using a parentheses with a single number. Do NOT use spaces. For an example. If you want a single number rounded up you can use: `CEIL0.5` or `CEIL.5`
+
 | Function | Description |
 |---|---|
 | RAND(n) | Returns a random float between 0 and n |
@@ -37,6 +39,13 @@ pandaMath("-2*(1+1)") returns -4
 * string input : The math string like "1+n"
 * list consts : The constants to use. A strided list of key, value like ["n", 1]
 
-Replaces constants in input with consts. You can use it in pandaMath like so:
+Replaces constants in input with consts. **Do not use uppercase constants!** These will break the built in function if the constant name is a subset of one of the functions' names.  You can use pmathApplyConsts with pandaMath like so:
 
     pandaMath(pmathApplyConsts("1+n", ["n", 1])) // Returns 2.0
+
+
+### Caveats
+
+* You can not use spaces in your formula!
+* Your formula must be properly formatted math, otherwise the result will be wrong.
+* Do not use uppercase constants!
