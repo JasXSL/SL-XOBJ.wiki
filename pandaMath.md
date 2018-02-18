@@ -49,3 +49,4 @@ Replaces constants in input with consts. **Do not use uppercase constants!** The
 * You can not use spaces in your formula!
 * Your formula must be properly formatted math, otherwise the result will be wrong.
 * Do not use uppercase constants!
+* Exponents are handled in sequential order, not in the standard order of operations. This means that 2^3^2 will return 64 instead of 512. You can use a parentheses if you need the proper behavior 2^(3^2)
