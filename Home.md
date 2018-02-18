@@ -21,7 +21,7 @@ Welcome to the SL-XOBJ wiki!
 * [Events](Events)
 * [DB3](DB3)
 * [MultiTimer](MultiTimer)
-* [mathToFloat](mathToFloat)
+* [pandaMath](pandaMath)
 * [Built in Debugging](Debugging)
 * [Using the Command Line](Command+Line)
 * [XOBJ Standard Code Formatting](XOBJ-Code-Formatting)
