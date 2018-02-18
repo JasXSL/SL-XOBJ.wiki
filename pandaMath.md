@@ -45,7 +45,7 @@ These functions can be used. You can save time and resources by not using a pare
 ### Built in constants
 | Constant | Description |
 |---|---|
-| PI | It is PI! |
+| π | It is PI! (Literally unicode because backwards compatibility) |
 
 ### pmathApplyConsts( string input, list consts )
 
@@ -54,7 +54,15 @@ These functions can be used. You can save time and resources by not using a pare
 
 Replaces constants in input with consts. **Do not use uppercase constants!** These will break the built in function if the constant name is a subset of one of the functions' names.  You can use pmathApplyConsts with pandaMath like so:
 
-    pandaMath(pmathApplyConsts("1+n", ["n", 1])) // Returns 2.0
+<pre>
+pandaMath(pmathApplyConsts(
+    "notice+me+SINπ", 
+    [
+        "notice", 68,
+        "me", 1
+    ]
+)) = 69
+</pre>
 
 
 ### Caveats
