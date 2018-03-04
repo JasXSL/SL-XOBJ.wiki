@@ -47,6 +47,8 @@ These functions can be used. You can save time and resources by not using a pare
 | ~ | Flips bits of a number. | `~3&5` = 4 |
 | COS(n) | Cosine | `COS(3.1415/2)` ~= 0 |
 | SIN(n) | Sine | `SIN(3.1415/2)` ~= 1 |
+| ABS(n) | Absolute | `ABS-0.5` = 0.5 |
+| SWRT(n) | Square root | `SQRT16` = 4 |
 
 ### Using constants
 To use constants you must first add a preprocessor definition at the top of your script above any includes: `#define PMATH_CONSTS varName`. varName needs to resolve to a global list variable. Global is used to reduce memory cost caused by recursion. Example:
