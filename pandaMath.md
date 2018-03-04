@@ -29,6 +29,7 @@ pandaMath("-2*(1+1)") returns -4
 | ^ | Exponents | `2^2` = 4 (Chains of these do not follow standard order, see caveats) |
 | () | Parentheses | `2*(1+1)` = 4 |
 | & | Bitwise AND | `3&5` = 1 |
+| \| | Bitwise OR | `1|2` = 3 |
 | >< | Greater than/Less than | `3>4` = 0 `3<4` = 1 |
 | == | Comparison. There is no != | `3==3` = 1 `!(3==2)` = 1 |
 
